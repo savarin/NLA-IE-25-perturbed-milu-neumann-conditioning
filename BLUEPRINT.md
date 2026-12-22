@@ -1,7 +1,7 @@
 # Blueprint
 
 The formalization covers only **Pivot recurrence**, `lem:pivot-recurrence`, in the IE-25 paper.
-The intended paper revision has SHA-256 `c9cc2cb0df09a26591efbca24b9ac8c5d9951afeb28f4d133575b1e751e5029f`.
+The Lean was written against revision `c9cc2cb0…` of the paper; the lemma is unchanged in `paper/preprint.tex`.
 
 ## Target
 
