@@ -3,16 +3,17 @@
 version: "v0.4"
 
 project:
-  name: "PMILU conditioning for Neumann cut-cell matrices"
+  name: "Perturbed MILU conditioning for Neumann problems in two and three dimensions"
   description: >-
-    Let A be the cut-cell finite-volume matrix of the Neumann problem for the Laplacian on a
-    grid of spacing h, cells in lexicographic order, and M its PMILU preconditioner with
-    ε = ch², c > 0 fixed. On every smooth planar domain every positive generalized eigenvalue
-    of (A, M) lies in [C⁻¹, Ch⁻¹], by the theorem of the companion IE-24 paper. On one fixed
-    smooth convex domain in space the pivots stay positive but κ₊(M⁻¹A) ≥ C_c h^(−12/11) along
-    h = m⁻¹¹, so the O(h⁻¹) bound conjectured by Lee and Min fails in three dimensions. This
-    answers catalog problem IE-25. The proof is on paper; the Lean proves its pivot recurrence
-    lemma, the algebra of the PMILU recurrence over any symmetric nonnegative weights.
+    Let A be the cut-cell finite-volume matrix of the Neumann problem for the Laplacian at grid
+    width h, cells in lexicographic order, and M its perturbed modified incomplete LU
+    preconditioner (perturbed MILU) with ε = ch², c > 0 fixed. On every smooth planar domain every
+    positive generalized eigenvalue of (A, M) lies in [C⁻¹, Ch⁻¹], by the theorem of the companion
+    IE-24 paper. On one fixed smooth convex domain in space the pivots stay positive but κ₊(M⁻¹A)
+    ≥ C_c h^(−12/11) along h = m⁻¹¹, so the O(h⁻¹) bound conjectured by Byungjoon Lee and Chohong
+    Min fails in three dimensions. This answers catalog problem IE-25. The proof is on paper; the
+    Lean proves its pivot recurrence lemma, the algebra of the perturbed MILU recurrence over any
+    symmetric nonnegative weights.
   authors:
     - "Ezzeri Esa"
   responsible_maintainers:
@@ -26,7 +27,7 @@ classification:
 # Sources follow the paper's Section 2.2. The proof is our own; the planar half is the theorem of
 # the companion IE-24 paper, cited, and no source's arguments are adapted.
 sources:
-  - title: "PMILU conditioning for Neumann cut-cell matrices"
+  - title: "Perturbed MILU conditioning for Neumann problems in two and three dimensions"
     authors:
       - "Ezzeri Esa"
     type: "original-proof"
@@ -37,22 +38,23 @@ sources:
     note: >-
       The paper proves Theorem 1.2: part (2), the spatial counterexample, here; part (1), the
       planar bound, is the IE-24 paper's theorem, cited. The Lean formalizes only Lemma 3.1, the
-      pivot recurrence; Theorem 1.2 is checked on paper only.
-      GPT 6.3 Astra constructs the proof. GPT 6.1 Sol writes the paper and formalizes its pivot
-      lemma in Lean. Claude Opus 5.5 checks it line by line. The author directs the research,
-      verification and exposition. The proof has not been examined in depth by human experts;
-      the novelty of its ideas has not been established.
-  - title: "Planar RILU conditioning for Neumann cut-cell matrices"
+      pivot recurrence; Theorem 1.2 is checked on paper only. GPT 6.3 Astra constructs the proof.
+      Claude Opus 5.5 checks the proof line by line in a combined preprint, then its split into
+      the paper and its companion, and their revision. GPT 6.1 Sol writes the paper and formalizes
+      its pivot lemma in Lean. The author directs the research, verification and exposition. The
+      proof has not been examined in depth by human experts; the novelty of its ideas has not been
+      established.
+  - title: "RILU conditioning for the Neumann problem on smooth planar domains"
     authors:
       - "Ezzeri Esa"
     type: "manuscript"
-    id: "https://github.com/savarin/NLA-IE-24-rilu-smooth-domain-conditioning/blob/2c04472bed9b29ce395e65adba08f522baa4ac47/paper/preprint.pdf"
-    location: "Theorem 1.2, the PMILU assertion"
+    id: "https://github.com/savarin/NLA-IE-24-rilu-smooth-domain-conditioning/blob/17b5445ac03e28b9cd764694a74afabc9148d056/paper/preprint.pdf"
+    location: "Theorem 1.2, the perturbed MILU assertion"
     relationship: "other"
     author_endorsement: "participated"
     note: >-
-      The companion paper, by the same author; its theorem covers PMILU in the plane and gives
-      part (1) of this paper's Theorem 1.2, cited at a fixed commit.
+      The companion paper, by the same author; its theorem covers perturbed MILU in the plane and
+      gives part (1) of this paper's Theorem 1.2, cited at a fixed commit.
   - title: "IE-25: Perturbed MILU conditioning for Neumann problems in two and three dimensions"
     authors: ["Alex Townsend (catalog maintainer)"]
     type: "other"
@@ -71,8 +73,8 @@ sources:
     relationship: "background"
     author_endorsement: "not-contacted"
     note: >-
-      Poses the PMILU conjecture in two and three dimensions, and proves the RILU bound on
-      rectangles. Not used in the proof.
+      Poses the conjecture for perturbed MILU, which they call "PMILU", in two and three
+      dimensions, and proves the RILU bound on rectangles. Not used in the proof.
   - title: "An efficient MILU preconditioning for solving the 2D Poisson equation with Neumann boundary condition"
     authors: ["Yesom Park", "Jeongho Kim", "Yongwoo Jung", "Euntaek Lee", "Chohong Min"]
     type: "article"
@@ -94,11 +96,11 @@ sources:
 
 status:
   scope: >-
-    Partial: the Lean proves the paper's Lemma 3.1 in full for PMILU with ε > 0: the recurrence
-    has a solution, every solution has positive pivots, the slack identity holds, and
-    0 ≤ λ ≤ 1. Theorem 1.2 and the other lemmas, on the grid, the wall, the random walks and the
-    eigenvalue bounds, are checked on paper only. The proof library and Solution have zero
-    holes; Challenge's intentional statement hole is excluded from these counts.
+    Partial: the Lean proves the paper's Lemma 3.1 in full for perturbed MILU with ε > 0: the
+    recurrence has a solution, every solution has positive pivots, the slack transport identity
+    holds, and 0 ≤ λ ≤ 1. Theorem 1.2 and the other lemmas, on the grid, the wall, the random
+    walks and the eigenvalue bounds, are checked on paper only. The proof library and Solution
+    have zero holes; Challenge's intentional statement hole is excluded from these counts.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -117,7 +119,7 @@ automation:
       tool_setup: >-
         On 12 December 2026, in two 90-minute local sessions on the catalog, GPT 6.3 Astra wrote
         the proofs the paper is written from: the spatial counterexample of IE-25 in the first,
-        the planar proof for RILU and PMILU in the second. Subagents of the same sessions
+        the planar proof for RILU and perturbed MILU in the second. Subagents of the same sessions
         reviewed each proof line by line.
       prompting_notes: >-
         It was asked to work through open problems of the catalog in timed passes.
@@ -126,11 +128,12 @@ automation:
       framework: "Codex"
       tool_setup: >-
         Separate GPT 6.1 Sol sessions. One checked the literature for earlier work. One wrote the
-        paper from the reviewed proofs, writing in full four steps an audit had called
-        compressed; three fresh readers, started by the writer, read drafts, and the writer revised. The
-        same writer applied the referee's fixes and split the paper into the IE-24 paper and this
-        one. Another wrote the Lean statement and proof of Lemma 3.1 here and in the IE-24 repository in one session; builds ran
-        under a local guard with a time limit and a memory cap.
+        paper from the reviewed proofs, writing in full four steps an audit had called compressed;
+        three fresh readers, started by the writer, read drafts, and the writer revised. The same
+        writer applied the referee's fixes, split the paper into the IE-24 paper and this one, and
+        revised both after a review of their naming and style. Another wrote the Lean statement
+        and proof of Lemma 3.1 here and in the IE-24 repository in one session; builds ran under a
+        local guard with a time limit and a memory cap.
       prompting_notes: >-
         The writer received the reviewed proofs, the audits and this repository's conventions,
         and logged every change of reasoning for the referee. The Lean agent received the
@@ -139,47 +142,52 @@ automation:
       models: ["Claude Opus 5.5"]
       framework: "Claude Code"
       tool_setup: >-
-        On 12 December a Claude Opus 5.5 helper with no earlier context audited both source
-        proofs and found them complete and correct. On 21 and 22 December a fresh Claude Opus
-        5.5 session refereed the paper, its revision and its split, and read the Lean statement
-        against the lemma. Claude Opus 5.5 checked the Lean statement against the paper, rebuilt
-        the repository and ran the recorded checks.
+        On 12 December a Claude Opus 5.5 helper with no earlier context audited both source proofs
+        and found them complete and correct. On 21 and 22 December a fresh Claude Opus 5.5 session
+        refereed the paper, its revision and its split, then the revision of both papers before
+        publication and the edits after it, and read the Lean statement against the lemma. Claude
+        Opus 5.5 checked the Lean statement against the paper, rebuilt the repository and ran the
+        recorded checks.
       prompting_notes: >-
         The referee read the proofs before the author's change log and read no other review.
-        Claude wrote the briefs for the other sessions and the repository's records; it wrote
-        no Lean.
+        Claude wrote the briefs for the other sessions and the repository's records; it wrote no
+        Lean. It also made the paper edits its change log marks as Claude's, among them the AI
+        disclosure, a gloss in the abstract, the referee's last wording findings and this paper's
+        link to the committed IE-24 paper.
   notes: >-
-    The Lean proves only Lemma 3.1; BLUEPRINT.md maps it to its files and marks every other
-    result of the paper as paper only. GPT 6.3 Astra constructs the proof. GPT 6.1 Sol writes the
-    paper and formalizes its pivot lemma in Lean. Claude Opus 5.5 checks it line by line. The
+    The Lean proves only Lemma 3.1; BLUEPRINT.md maps it to its files and marks every other result
+    of the paper as paper only. GPT 6.3 Astra constructs the proof. Claude Opus 5.5 checks the
+    proof line by line in a combined preprint, then its split into the paper and its companion,
+    and their revision. GPT 6.1 Sol writes the paper and formalizes its pivot lemma in Lean. The
     author directs the research, verification and exposition. The proof has not been examined in
-    depth by human experts; the novelty of its ideas has not been established. No human expert
-    has reviewed the proof.
+    depth by human experts; the novelty of its ideas has not been established. No human expert has
+    reviewed the proof.
 
 fidelity:
   divergences: >-
-    (1) The Lean states only the paper's Lemma 3.1, the algebra of the PMILU pivot recurrence
-    over any symmetric nonnegative weights with zero diagonal and positive row sums. The grid,
-    the convex wall, the random walks and the eigenvalue bounds of Theorem 1.2 are not
-    formalized. (2) Cells are numbered from 0 in Lean and from 1 in the paper. (3) Lean's
-    division is total, so "every solution" includes any a zero pivot would allow; the theorem
-    proves there are none, which is slightly stronger than the paper's statement.
+    (1) The Lean states only the paper's Lemma 3.1, the algebra of the perturbed MILU pivot
+    recurrence over any symmetric nonnegative weights with zero diagonal and positive row sums.
+    The grid, the convex wall, the random walks and the eigenvalue bounds of Theorem 1.2 are not
+    formalized. (2) Cells are numbered from 0 in Lean and from 1 in the paper. (3) Lean's division
+    is total, so "every solution" includes any a zero pivot would allow; the theorem proves there
+    are none, so the two statements are equivalent (the referee's third addendum).
 
 review:
   status: "agent-reviewed"
   reviewers:
     - "Claude Opus 5.5"
   notes: >-
-    reviews/ holds one referee report in three dated parts by a Claude Opus 5.5 session that took
+    reviews/ holds one referee report in five dated parts by a Claude Opus 5.5 session that took
     no part in writing the paper. On 21 December it read the combined IE-24/IE-25 preprint line by
     line and found the proofs correct, with wording fixes only; on 22 December it re-checked the
-    revision, then the split into the IE-24 paper and this paper, and the Lean statement, with
-    two more wording items in this paper's citations, fixed since. Its scripts and outputs are
-    kept with it, with byte-for-byte copies of every revision it read. reviews/README.md lists
-    the changes since. Before the paper was written, the source proofs had two line-by-line
-    reviews by subagents of the writing sessions and one audit by a Claude helper, all finding
-    them correct; those are working notes and are not kept here. No human expert has reviewed
-    the proof.
+    revision, then the split into the IE-24 paper and this paper, and the Lean statement, with two
+    more wording items in this paper's citations, fixed since; then the revision of both papers
+    before publication and the edits after it. Its scripts and outputs are kept with it, with
+    byte-for-byte copies of every revision it read. It last read this paper's source as it stands;
+    reviews/README.md lists the one change since, the link to the committed IE-24 paper. Before
+    the paper was written, the source proofs had two line-by-line reviews by subagents of the
+    writing sessions and one audit by a Claude helper, all finding them correct; those are working
+    notes and are not kept here. No human expert has reviewed the proof.
 
 alignment:
   namespace: "NLA.IE25"

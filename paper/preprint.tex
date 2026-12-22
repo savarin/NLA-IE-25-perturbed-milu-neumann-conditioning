@@ -11,42 +11,44 @@
 \DeclareMathOperator{\diag}{diag}
 \setlength{\emergencystretch}{2em}
 \allowdisplaybreaks[2]
-\hypersetup{pdfauthor={},pdftitle={PMILU conditioning for Neumann cut-cell matrices}}
-\title[PMILU conditioning]{PMILU conditioning\\for Neumann cut-cell matrices}
+\hypersetup{pdfauthor={},pdftitle={Perturbed MILU conditioning for Neumann problems in two and three dimensions}}
+\title[Perturbed MILU conditioning for Neumann problems]{Perturbed MILU conditioning for Neumann problems in two and three dimensions}
 \date{Preprint, 22 December 2026. Not peer reviewed.}
 \subjclass[2020]{65F08, 65F35, 65N08}
 \keywords{Neumann problem, incomplete factorization, perturbed MILU, cut cells}
 \begin{document}
 \begin{abstract}
-We resolve Lee and Min's condition-number conjecture for perturbed MILU on
-lexicographically ordered cut-cell Neumann matrices: the $O(h^{-1})$ bound holds
-on every smooth planar domain and fails in three dimensions.
-The planar conclusion follows from the companion RILU paper, whose theorem covers both schemes.
-In space, one fixed smooth convex domain has positive pivots for every fixed
-$c>0$ with $\varepsilon=ch^2$, but condition number at least $C_ch^{-12/11}$ along $h=m^{-11}$.
-A curved wall concentrates forward walks in one transverse direction while an
-oscillation survives in the other.
+For the perturbed modified incomplete LU preconditioner (perturbed MILU), we answer the condition-number question
+of Byungjoon Lee and Chohong Min. On lexicographically ordered cut-cell Neumann grids,
+take $\varepsilon=ch^2$ for any fixed $c>0$. On each fixed bounded connected smooth planar
+domain, all small $h$ give positive pivots and $O(h^{-1})$ conditioning on the positive spectrum,
+by the companion theorem for relaxed incomplete LU (RILU).
+In space, one fixed bounded smooth convex domain has positive pivots for all small $h$,
+but condition number at least $C_ch^{-12/11}$ along $h=m^{-11}$ for all large integers $m$,
+where $C_c>0$ is independent of $m$.
 \end{abstract}
 \maketitle
-\section{The PMILU question}\label{sec:first}
-Lee and Min~\cite{lee-min}, \S4 after Definition~5, pose the PMILU conjecture
-in dimensions two and three. Its catalog form is IE-25~\cite{catalog}.
-\begin{question}[Lee--Min]\label{q:main}
-For each fixed bounded connected smooth domain in dimension two or three, do there
-exist $c_\Omega,K_\Omega,h_\Omega>0$ such that PMILU with
-$\varepsilon=c_\Omega h^2$ has positive pivots and
-$\kappa_+(M^{-1}A)\le K_\Omega h^{-1}$ for every $0<h<h_\Omega$?
-The precise matrices are defined in Section~\ref{sec:setting}.
+\vspace{-24pt}
+\section{The perturbed MILU question for Neumann problems}\label{sec:first}
+Byungjoon Lee and Chohong Min~\cite{lee-min} posed this question in \S4 (page~6).
+For the scaling below, the catalog~\cite{catalog} gives positive pivots and a lower spectral bound.
+\begin{question}[IE-25]\label{q:main}
+Fix a bounded connected smooth domain $\Omega$ in two or three dimensions. At grid width
+$h$, let $A$ be its lexicographically ordered cut-cell Neumann matrix and $M$ its perturbed
+MILU preconditioner. Write $\kappa_+(M^{-1}A)$ for the ratio of largest to smallest positive
+generalized eigenvalue. Do there exist $c_\Omega,K_\Omega,h_\Omega>0$ such that
+$\varepsilon=c_\Omega h^2$ gives positive pivots and $\kappa_+(M^{-1}A)\le K_\Omega h^{-1}$
+for every $0<h<h_\Omega$? Section~\ref{sec:setting} defines the matrices.
 \end{question}
 \begin{theorem}\label{thm:main}
-For the cut-cell Neumann matrix $A$ and its PMILU preconditioner $M$:
+Let $A$ be the lexicographically ordered cut-cell Neumann matrix. In both parts use its
+perturbed MILU preconditioner $M$ with $\varepsilon=ch^2$.
 \begin{enumerate}
-\item In dimension two, on every bounded connected smooth domain and for every fixed
-$c>0$, PMILU with $\varepsilon=ch^2$ has positive pivots for all sufficiently small $h$.
-Every positive generalized eigenvalue of $(A,M)$ lies in $[C^{-1},Ch^{-1}]$,
-where $C>0$ depends only on $c$ and the domain.
-\item In dimension three, one fixed bounded convex $C^\infty$ domain has positive PMILU
-pivots for every fixed $c>0$ and all small $h$, but
+\item On each fixed bounded connected smooth planar domain and for any fixed $c>0$,
+all sufficiently small $h$ give positive pivots. Every positive generalized eigenvalue
+of $(A,M)$ lies in $[C^{-1},Ch^{-1}]$, with $C>0$ depending only on $c$ and the domain.
+\item In dimension three, one fixed bounded convex $C^\infty$ domain has positive pivots
+for every fixed $c>0$ and all small $h$, but
 $\kappa_+(M^{-1}A)\ge C_ch^{-12/11}$ along $h=m^{-11}$ for all large integers $m$,
 with $C_c>0$ independent of $m$.
 \end{enumerate}
@@ -54,23 +56,24 @@ Thus IE-25 is affirmative in the plane and negative in space.
 \end{theorem}
 \noindent\textbf{The idea.}
 The planar case is Theorem~1.2 of the companion preprint~\cite{planar}.
-In space a parabolic wall concentrates forward walks into a strip $F$, while an
-oscillation in the other transverse direction survives. Forcing in $F$ then has a
-large energy quotient.
+In space a parabolic wall brings forward walks into a narrow strip in one transverse
+direction. An oscillation survives in the other. Forcing on the strip produces a response
+with large energy of the Neumann matrix compared with its factor energy.
 \begin{center}\input{figures/idea.tex}\end{center}
 \noindent\textbf{A calculation by hand.}
-For three cells in a row with unit face weights, PMILU at $\varepsilon=1/2$ gives
-$e_1=1$, $e_2=(3/2)2-1=2$, and $e_3=3/2-1/2=1$.
-Its row sums are $M\one=(0,1,1/2)$: the first pivot is unperturbed.
+On a three-cell unit-weight chain, perturbed MILU at $\varepsilon=1/2$ gives
+$e_1=1$, $e_2=(3/2)2-1=2$, $e_3=3/2-1/2=1$; the first pivot is unperturbed.
 
 \newpage
 \section{The matrices, earlier bounds, and scope}\label{sec:setting}
 This paper is for readers familiar with finite volumes, incomplete factorizations,
 elliptic Poincar\'e estimates and generalized Rayleigh quotients. The spatial argument
 also uses an elementary exponential bound for a random walk.
-The \href{https://github.com/savarin/NLA-IE-25-perturbed-milu-neumann-conditioning}{accompanying repository}
-uses \texttt{lean/Challenge.lean} to state only Lemma~\ref{lem:pivot-recurrence};
-this is the sole lemma designated for Lean. The main theorem and the grid estimates are checked on paper.
+No knowledge of Lean is needed. In the repository
+\href{https://github.com/savarin/NLA-IE-25-perturbed-milu-neumann-conditioning}{\texttt{NLA-IE-25-perturbed-milu-neumann-conditioning}},
+\texttt{lean/Challenge.lean} states only Lemma~\ref{lem:pivot-recurrence}.
+\texttt{lean/Solution.lean} proves it from \texttt{lean/Proof/PivotRecurrence.lean}. The grid estimates and
+Theorem~\ref{thm:main} are checked on paper.
 
 \subsection{Grid and factorization}
 Let $d=2$ or $3$, and let $\Omega\subset\R^d$ be bounded, connected and open with smooth
@@ -84,16 +87,16 @@ For face neighbors set
 \end{equation}
 other weights are zero. Thus a full face has weight $1$, a face half inside has weight
 $1/2$, and a face meeting the domain only in a set of face measure zero has weight $0$.
-Let $A_{pp}=a_p$, $A_{pq}=-w_{pq}$ for $p\ne q$, and let $L_0$ be its strictly lower part.
+Call $a_p$ the sum of the face weights and $s_p$ the sum of the forward face weights. Let $A_{pp}=a_p$, $A_{pq}=-w_{pq}$ for $p\ne q$, and let $L_0$ be its strictly lower part.
 For a full interior planar cell, $a_p=4$ and $s_p=2$; in space they are $6$ and $3$.
-The energy counts every undirected edge once:
+The energy of the Neumann matrix counts every undirected edge once:
 \[
  \calA(x)=x^TAx=\sum_{p<q}w_{pq}(x_p-x_q)^2.
 \]
 For example, the three-cell chain on page one has
 $\calA(x)=(x_1-x_2)^2+(x_2-x_3)^2$.
 
-PMILU sets $e_1=a_1$ and $E=\diag(e_p)$, and uses
+Perturbed MILU sets $e_1=a_1$ and $E=\diag(e_p)$, and uses
 \begin{equation}\label{eq:factor}
  M=(E+L_0)E^{-1}(E+L_0^T).
 \end{equation}
@@ -101,14 +104,18 @@ For $p>1$ the pivot recurrence is
 \begin{equation}\label{eq:pmilu}
  e_p=(1+\varepsilon)a_p-\sum_{q<p}\frac{w_{pq}}{e_q}s_q.
 \end{equation}
-Sums use only positive-weight neighbors. This is Lee--Min's PMILU Definition~5
-in \S4~\cite{lee-min}, in the neighbor-sum notation of the catalog~\cite{catalog}.
+Sums use only positive-weight neighbors. Lee and Min~\cite{lee-min} give the planar
+recurrence in \S4, Definition~5 (page~5). We use the catalog's neighbor sums
+in both dimensions~\cite{catalog}.
 The unperturbed first pivot is part of the question.
 For the chain, general $\varepsilon>0$ gives
-$e_2=1+2\varepsilon$ and
-$e_3=\varepsilon(3+2\varepsilon)/(1+2\varepsilon)$; at zero perturbation its last pivot vanishes.
+$e_1=1$, $e_2=2(1+\varepsilon)-1=1+2\varepsilon$ and
+$e_3=1+\varepsilon-1/(1+2\varepsilon)=\varepsilon(3+2\varepsilon)/(1+2\varepsilon)$; at zero perturbation its last pivot vanishes.
 
-For positive pivots $M$ is positive definite. Write $\calM(x)=x^TMx$ and let
+For positive pivots $M$ is positive definite. Write the factor energy as $\calM(x)=x^TMx$, and let $\one$ be the all-ones vector.
+For the unit-weight chain at $\varepsilon=1/2$, $\calA(\one)=0$, while $(E+L_0^T)\one$ has entries
+$e_p-s_p=(0,1,1)$, so formula~\eqref{eq:factor} gives $\calM(\one)=0+1^2/2+1^2=3/2$:
+the factor does not vanish on constants. Let
 $\lambda_{\min,+}$ and $\lambda_{\max}$ denote the smallest positive and largest eigenvalues
 of $M^{-1/2}AM^{-1/2}$. We use
 \[
@@ -118,25 +125,30 @@ For example, for $A=\left(\begin{smallmatrix}1&-1\\-1&1\end{smallmatrix}\right)$
 the eigenvalues are $0,2$, so $\kappa_+=1$. The zero from constants is always omitted.
 
 \subsection{What was available}
-Byungjoon Lee and Chohong Min~\cite{lee-min} pose the PMILU conjecture in
-\S4 after Definition~5. They prove an $O(h^{-1})$ RILU bound on rectangles in \S5, Theorem~2.
-Park, Kim, Jung, Euntaek Lee and Chohong Min~\cite{park} had posed the planar RILU
-conjecture for smooth domains (p.~122, repeated on p.~123), for their MILU--ILU($r$), which is
-RILU (Definition~2.3, p.~120).
-The companion preprint~\cite{planar}, Theorem~1.2, proves the planar bounds for
-both RILU and PMILU on every smooth domain and for every fixed $c>0$.
+Byungjoon Lee and Chohong Min~\cite{lee-min} pose the perturbed MILU conjecture in
+\S4 (page~6). They call the method ``PMILU'' in Definition~5 (page~5), whose display
+is planar. Their rectangular $O(h^{-1})$ bound in \S5, Theorem~2 (page~11), concerns RILU.
+Park, Kim, Jung, Euntaek Lee and Chohong Min~\cite{park} give RILU as a mixture of
+modified and ordinary incomplete LU, which they call ``MILU--ILU($r$)''
+(Definition~2.3, page~120). Their smooth planar conjecture on page~122 asks for
+``some moderate constant''; the discussion on page~123 considers ``any constant'' $c>0$
+independent of $h$.
+The companion preprint~\cite{planar}, Theorem~1.2, proves the bounds for both RILU and
+perturbed MILU on each fixed bounded connected smooth planar domain, for every fixed $c>0$.
 Hwang, Park, Lee, Hahn and Kang~\cite{hwang}, preprint \S2.1 and Proposition~2.5,
-prove localized condition-number bounds for SPD M-matrices with a positive self-loop
+prove localized condition-number bounds for symmetric positive definite M-matrices with a positive self-loop
 and leave Neumann conditions to future work in \S5; our $A$ is singular and the estimate
 concerns its positive spectrum.
-The catalog's unnamed partial results~\cite{catalog}, under ``Positive pivots and a uniform
-lower spectral bound'' in IE-25, give positive pivots and a uniform lower positive
-eigenvalue bound for fixed $c>0$. The spatial assertion here is a fixed-domain
-counterexample to the proposed upper bound.
+
+The catalog~\cite{catalog}, IE-25 under ``Positive pivots and a uniform lower spectral bound'',
+records a partial result derived with artificial intelligence: in either dimension, fine grids
+give positive pivots for every $\varepsilon>0$. For $\varepsilon=ch^2$ and each fixed $c>0$,
+the smallest positive eigenvalue stays bounded away from zero uniformly in $h$.
+We use its slack transport identity and give a fixed-domain spatial counterexample to the upper bound.
 
 \subsection{Matching IE-25}\label{sec:scope}
 The grid, lexicographic order, control cells and length/area fractions are exactly
-\eqref{eq:weights}; the PMILU matrix and pivots are~\eqref{eq:factor}--\eqref{eq:pmilu}.
+\eqref{eq:weights}; the perturbed MILU matrix and pivots are~\eqref{eq:factor}--\eqref{eq:pmilu}.
 Both dimensional conclusions hold for every choice of coordinate priority in
 lexicographic ordering, since each positive coordinate step goes forward and the
 first vertex has no predecessor.
@@ -146,7 +158,7 @@ generalized eigenvalue is zero. Our positive-spectrum convention therefore omits
 precisely the catalog's Neumann zero mode.
 
 In the plane, fix any $c>0$. Theorem~\ref{thm:main}(1) gives $\kappa_+\le C^2h^{-1}$.
-Take $c_\Omega=c$, $K_\Omega=C^2$ and $h_\Omega$ the theorem's mesh threshold.
+Take $c_\Omega=c$, $K_\Omega=C^2$ and $h_\Omega$ the theorem's threshold for $h$.
 All three constants are independent of $h$; this holds for every fixed $c>0$,
 stronger than the requested existence.
 In space, the domain in Section~\ref{sec:wall} is independent of $c$.
@@ -154,11 +166,13 @@ If $c_\Omega,K_\Omega,h_\Omega$ worked there, choose $c=c_\Omega$ and then arbit
 $m$ with $m^{-11}<h_\Omega$. The two bounds would give $C_cm^{12}\le K_\Omega m^{11}$,
 or $m\le K_\Omega/C_c$, a contradiction. Positive pivots persist, so failure is spectral.
 
-\section{The pivot recurrence and the grid}\label{sec:algebra}
+\section{The pivot recurrence and its grid hypotheses}\label{sec:algebra}
 The recurrence is finite ordered algebra; its positivity does not require geometry.
 Write $p\to q$ when $p<q$ and $w_{pq}>0$.
 
 \begin{lemma}[Pivot recurrence]\label{lem:pivot-recurrence}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{3pt}
 Let $N\ge2$ and let $w_{pq}=w_{qp}\ge0$ ($1\le p,q\le N$), with $w_{pp}=0$ and
 $a_p=\sum_qw_{pq}>0$. Put $s_p=\sum_{q>p}w_{pq}$, and use the fixed order $1<\cdots<N$.
 Let $\varepsilon>0$. Consider the recurrence
@@ -167,12 +181,13 @@ Let $\varepsilon>0$. Consider the recurrence
        \sum_{\substack{q<p\\w_{pq}>0}}\frac{w_{pq}}{e_q}s_q\quad(p>1).
 \]
 It has a solution, and every solution has $e_p>0$ for all $p$.
-For this solution define
+Write $\one_{\{p>1\}}$ for the indicator of $p>1$. For any solution define
+the pivot slack, the slack fraction and the source term, respectively, by
 \[
  k_p=e_p-s_p,\qquad \lambda_p=k_p/e_p,\qquad
  \delta_p=\varepsilon a_p\one_{\{p>1\}}.
 \]
-Then, for every $p$,
+At every vertex $p$, the slack transport identity and the slack fraction bounds are
 \begin{equation}\label{eq:transport2}
  k_p=\delta_p+\sum_{q\to p}w_{qp}\lambda_q,\qquad 0\le\lambda_p\le1.
 \end{equation}
@@ -191,11 +206,13 @@ This constructs a solution successively, and every solution obeys the same induc
 
 For the page-one chain at $\varepsilon=1/2$, the arrays are
 $k=(0,1,1)$, $\lambda=(0,1/2,1)$ and $\delta=(0,1,1/2)$.
+Directly, $M\one=(E+L_0)E^{-1}(E+L_0^T)\one=(E+L_0)\lambda=(0,\,2\cdot\tfrac12,\,1-\tfrac12)=\delta$;
+Lemma~\ref{lem:kill} shows $M\one=\delta$ in general.
 The next lemma verifies the hypotheses on the cut-cell graph.
 \begin{lemma}[Grid pivots]\label{lem:pivots}
 In dimension two or three, for sufficiently small $h$ the positive-weight graph is
 connected and nontrivial, and $a_p>0$ everywhere. Lemma~\ref{lem:pivot-recurrence}
-therefore applies to PMILU, and $M$ is positive definite.
+therefore applies to perturbed MILU, and $M$ is positive definite.
 \end{lemma}
 \begin{proof}
 An open ball around a point in $C_p\cap\Omega$ also meets the cell interior, so each
@@ -209,15 +226,15 @@ graph is nontrivial and every $a_p>0$. Lemma~\ref{lem:pivot-recurrence} gives po
 pivots, and positive diagonal $E$ makes~\eqref{eq:factor} positive definite.
 \end{proof}
 
-The planar assertion of Theorem~\ref{thm:main} is exactly the PMILU conclusion of
+The planar assertion of Theorem~\ref{thm:main} is exactly the perturbed MILU conclusion of
 Theorem~1.2 in the companion preprint~\cite{planar}, for the weights, ordering and
 first-pivot convention of Section~\ref{sec:setting}. We use that theorem without
 repeating its proof. The remaining sections prove the spatial assertion.
 
-\section{PMILU as a killed forward walk}\label{sec:walk}
-We now work in dimension three, only with PMILU, and put $\varepsilon=ch^2$.
+\section{Perturbed MILU and a killed forward walk}\label{sec:walk}
+We now work in dimension three, only with perturbed MILU, and put $\varepsilon=ch^2$.
 Use $k,\lambda,\delta$ from Lemma~\ref{lem:pivot-recurrence}; in particular $e_p\ge s_p$.
-For later use, restate~\eqref{eq:transport2} as
+Substituting $\lambda_q=k_q/e_q$ in the slack transport identity~\eqref{eq:transport2} gives
 \begin{equation}\label{eq:transport3}
  k_p=\delta_p+\sum_{q<p}\frac{w_{pq}}{e_q}k_q,\qquad k_p=e_p-s_p.
 \end{equation}
@@ -227,14 +244,16 @@ Define two forward transition matrices
  P_{pq}=\one_{\{q>p\}}w_{pq}/e_p,\qquad
  Q_{pq}=\one_{\{q>p\}}w_{pq}/s_p,
 \]
-with the row of $Q$ zero at a sink. For example, for three full forward faces and
+with the row of $Q$ set to zero if $s_p=0$. Such a vertex is a sink. For example, for three full forward faces and
 $e_p=4$, the three $P$ transition probabilities are $1/4$ and the killing probability
 is $1/4$, whereas the three $Q$ probabilities are $1/3$.
 The $P$ walk dies at $p$ with probability $k_p/e_p$; conditional on survival it follows
 $Q$. The $Q$ walk stops only at a sink. Both matrices are strictly upper triangular.
 
-The next identity bounds where the perturbation can pay for the factor energy.
+We need to locate the killed mass and bound the factor energy.
+The relation $M\one=\delta$ also lets us use just one large Rayleigh quotient.
 \begin{lemma}[Transport and killing]\label{lem:kill}
+Write $\Prob_q^Q$ and $\E_q^Q$ for probability and expectation for the $Q$ walk starting at $q$.
 For a set $G$ of vertices,
 \begin{equation}\label{eq:kill}
  \sum_{p\in G}\frac{k_p^2}{e_p}
@@ -256,7 +275,9 @@ Thus the proportion of arriving mass sent from $p$ to $q$ is
 $(s_p/e_p)Q_{pq}=P_{pq}$.
 Multiplying this arriving mass by its killing
 probability gives $k_p^2/e_p$. Every unit dies exactly once, because the directed graph
-is finite and at a sink $s_p=0$, $k_p=e_p$. This proves conservation of killed mass.
+is finite and at a sink $s_p=0$, $k_p=e_p$. This proves conservation of killed mass. On the unit chain at $\varepsilon=1/2$,
+the killed masses are $0^2/1=0$, $1^2/2=1/2$ and $1^2/1=1$.
+Their sum is $3/2=0+1+1/2$, the sum of the source terms.
 Couple the walk with $Q$ by using the same forward choices until killing; death in
 $G$ implies that the coupled $Q$ walk visits $G$. Summing over sources proves the inequality.
 
@@ -280,7 +301,7 @@ For physical coordinates $z\in\R^3$ introduce
  t=z_1+z_2+z_3,\qquad u=z_1-2z_2+z_3,\qquad v=z_1-z_3.
 \]
 For example, a step of length $h$ in coordinate $1$ changes $(t,u,v)$ by $(h,h,h)$;
-the absolute determinant of this invertible coordinate change is $6$.
+expansion along the first row gives determinant $2+2+2=6$.
 Choose a smooth even convex function $\psi$ that vanishes on $[-1,1]$ and grows
 quadratically at infinity. One explicit choice has $\psi(0)=\psi'(0)=0$ and
 \[
@@ -305,14 +326,16 @@ For a positive integer $m$ let
 \begin{equation}\label{eq:scales}
  H=m^{11},\quad L=m^{10},\quad W=L^2/H=m^9,\quad B=m^6,\quad D=m^5=\sqrt L.
 \end{equation}
-For example $W/L=m^{-1}$, $B/\sqrt L=m$, and $D^2=L$;
+For $m=2$, the definitions give $(H,L,W,B,D)=(2048,1024,512,64,32)$;
+this only illustrates the scales, not the large-$m$ estimates. In general $W/L=m^{-1}$, $B/\sqrt L=m$, and $D^2=L$;
 these three relations will respectively give a shallow wall, a very likely strip,
 and a persistent oscillation. Every forward step increases $T$ by one. In directions
 $1,2,3$ the $(U,V)$ increments are
 \[
  (1,1),\quad(-2,0),\quad(1,-1).
 \]
-On $|u|,|v|<1$ the wall is exactly $U=b(T)=T^2/H$, with the domain above it.
+In $|u|,|v|<1$ the boundary is $u=t^2$, or $U=b(T)=T^2/H$ in grid units.
+The domain is above it; thus $b(0)=0$ and $b(L)=L^2/H=W$.
 Moreover every retained cell with $|T|\le6L$ satisfies
 \begin{equation}\label{eq:wallmargin}
  U\ge b(T)-4
@@ -341,12 +364,14 @@ Consequently there is no sink here and the $Q$ drift of $U$ is
  \E(\Delta U\mid T,U,V)=\frac{2(w_1-w_2)}{2w_1+w_2}\ge0.
 \end{equation}
 It is zero at full cells, where the three choices have equal probabilities.
+If $w_2=0$ instead, each available direction increases $U$ by one, so the drift is $1$.
 
 We will use the same elementary tail bound for both reaching and staying near the wall.
 \begin{lemma}[Adverse excursions]\label{lem:tail}
-At any fixed time $n\le8L$, an adverse displacement of size $a>0$ against nonnegative
-drift has probability at most $\exp(-a^2/(64L))$. The same bound holds in either
-direction at zero drift, and for stopped walks.
+Suppose each increment has absolute value at most $2$ and nonnegative conditional mean
+given the past. At any fixed time $n\le8L$, the probability of a net decrease of at least
+$a>0$ is at most $\exp(-a^2/(64L))$. With zero conditional mean the same bound holds
+for a net increase. These bounds also hold for the stopped walk.
 \end{lemma}
 \begin{proof}
 Let $Y$ be the increment in the adverse direction, so $|Y|\le2$ and its conditional
@@ -357,7 +382,7 @@ mean is at most zero. The chord bound for $e^{sY}$ on $[-2,2]$ gives, for $s\ge0
  \le\cosh(2s)\le e^{2s^2}.
 \]
 For the last inequality, the derivative of $\log\cosh x$ is $\tanh x\le x$ for
-$x\ge0$, and both sides vanish at zero. Iteration bounds the exponential moment by
+$x\ge0$, and both $\log\cosh x$ and $x^2/2$ vanish at zero. Iteration bounds the exponential moment by
 $e^{16Ls^2}$. Markov's inequality gives $e^{16Ls^2-sa}$; setting $s=a/(32L)$
 gives the claim. For a stopping time $\tau$, use signed increments
 $\one_{\{n<\tau\}}\Delta U_n$. The indicator is known before increment $n$, so their
@@ -371,7 +396,7 @@ Define the following sets of retained centers:
  \mathcal B&=\{-5L\le T\le3L,\ U\le12W,\ |V|\le H/2\},\\
  F&=\{2L\le T\le3L,\ U\le b(T)+B,\ |V|\le H/4\}.
 \end{align*}
-For example at $T=2L$ the strip $F$ occupies $4W-4\le U\le4W+B$.
+For example at $T=2L$ the strip $F$ lies in $4W-4\le U\le4W+B$.
 By~\eqref{eq:wallmargin} and injectivity of the integer coordinate map,
 $|\mathcal B|\le CHLW$ and $|F|\le CHLB$: there are $O(L)$ levels, at most $O(W)$
 $U$ indices in the box or $O(B)$ in the strip, and $O(H)$ possible $V$ indices.
@@ -390,7 +415,7 @@ For a start within $[-5L,3L]$ to have any chance of reaching $F$, bounded increm
 force $|V|\le H/4+8L$ and $U\le9W+B+16L$. Thus if it is outside $\mathcal B$,
 its only possible exclusion is $U>12W$ (since $8L=o(H)$).
 At a retained start in the window,~\eqref{eq:wallmargin} also gives $U\ge-4$.
-Applying $|\Delta U|\le2$ and $|\Delta V|\le1$ over at most $8L$ steps to the start bounds,
+Write $U_r,V_r$ for the coordinates at absolute level $r$. Applying $|\Delta U|\le2$ and $|\Delta V|\le1$ over at most $8L$ steps to the start bounds,
 every continuation satisfies
 \[
  -4-16L\le U_r\le9W+B+32L,\qquad |V_r|\le H/4+16L.
@@ -409,14 +434,13 @@ because $W^2/L=m^8$.
 \end{proof}
 
 Next, a sizeable interior set is likely to follow the rising wall into $F$.
-\begin{lemma}[Staying in the strip]\label{lem:strip}
-If $0\le T_0\le L$, $2W\le U_0\le3W$ and $|V_0|\le H/6$, then at each integer
-level $j\in[2L,3L]$ the $Q$ walk is in $F$ with probability at least $1/2$, uniformly
+\begin{lemma}[Strip probability at a fixed level]\label{lem:strip}
+Start at level $T_0$ with $0\le T_0\le L$, $2W\le U_{T_0}\le3W$ and $|V_{T_0}|\le H/6$.
+Then for each fixed integer level $j\in[2L,3L]$ the $Q$ walk is in $F$ with probability at least $1/2$, uniformly
 for all sufficiently large $m$.
 \end{lemma}
 \begin{proof}
-Write $U_r,V_r$ for the coordinates at absolute level $r$, so the initial coordinates
-are $U_{T_0}=U_0$ and $V_{T_0}=V_0$.
+Fix one such level $j$.
 Through level $3L$ the bounds $|V|\le H/6+3L<H/4$ and
 $|U|\le3W+6L<3H/4$ keep the entire walk in the patch, with no sink.
 The wall is nondecreasing on these nonnegative levels.
@@ -443,12 +467,13 @@ Together with the deterministic $V$ bound, this proves the claim.
 \end{proof}
 
 \section{A small factor energy from strip forcing}\label{sec:forcing}
-Set $\theta=\pi/(2D)$ and
+Set $\theta=\pi/(2D)$. With $\one_F$ the indicator of the strip, define the forcing $f$
+and its response $x$ by
 \[
  f=L^{-1}\one_F\sin(\theta V),\qquad x=(I-Q)^{-1}f.
 \]
-For example, at $V=D$ the forcing in $F$ is $1/L$, at $V=0$ it is zero, and a shift
-$V\mapsto V+2D$ changes its sign. The inverse is a finite series: $x_p$ is the
+For example, at $V=D$ the forcing in $F$ is $1/L$, at $V=0$ it is zero, and shifting $V$ by $2D$ reverses the sine's sign. This reverses the forcing if both points
+lie in $F$. For $N$ vertices, $Q^N=0$ and $(I-Q)^{-1}=I+Q+\cdots+Q^{N-1}$. Thus $x_p$ is the
 expected accumulated forcing along a forward walk from $p$.
 Only $L+1$ levels carry forcing, so $|x_p|\le(L+1)/L\le2$.
 A path accumulates absolute forcing at most $2$, and none unless it visits $F$.
@@ -479,7 +504,7 @@ this destination and margin, gives
 The box has $|\mathcal B'|\le CHLW$.
 
 These estimates make the transport bound quantitative.
-\begin{lemma}[Factor energy of the forcing]\label{lem:smallM}
+\begin{lemma}[Factor energy of the response]\label{lem:smallM}
 For every fixed $c>0$, $\calM(x)\le C_c m^8$ for all large $m$.
 \end{lemma}
 \begin{proof}
@@ -525,7 +550,13 @@ uses direction $2$ and leaves $V$ unchanged. To see the conditional independence
 probability factors into the probabilities of its $U$ increments and one factor $1/2$
 for each chosen sign at a $+1$ increment. The first factors depend only on $T,U$;
 conditioning on that trajectory leaves a product of fair sign distributions.
-If $N_j$ counts the $+1$ increments before level $j$, independence gives
+Let $N_j$ count the $+1$ increments before level $j$. For one such increment, the two
+possible sine values average to
+\[
+ \tfrac12\bigl(\sin(\theta(V_p+1))+\sin(\theta(V_p-1))\bigr)
+ =\sin(\theta V_p)\cos\theta.
+\]
+Independence gives
 \[
  \E\bigl[\sin(\theta V_j)\mid(U_r)_{T_p\le r\le3L}\bigr]
  =\operatorname{Im}\left(e^{i\theta V_p}
@@ -545,7 +576,7 @@ $(\cos\theta)^{3L}\to e^{-3\pi^2/8}>0$.
 The conditional law and the displayed multiplier depend only on $(T_p,U_p)$.
 \end{proof}
 
-\section{A large Dirichlet energy}\label{sec:largeA}
+\section{A large energy for the Neumann matrix}\label{sec:largeA}
 We finish by comparing values separated in $V$ along full-weight paths.
 Take starts with
 \begin{equation}\label{eq:starts}
@@ -558,6 +589,8 @@ Indeed, writing the original grid indices as $(n_1,n_2,n_3)$, inversion gives
  n_2=(T-U)/3,\qquad n_1+n_3=(2T+U)/3,\qquad n_1-n_3=V.
 \]
 Thus $U\equiv T\pmod3$, and $V$ must have the parity of $(2T+U)/3$.
+For the congruences alone, $(T,U,V)=(0,3,1)$ gives
+$(n_1,n_2,n_3)=((1+1)/2,-1,(1-1)/2)=(1,-1,0)$; $(0,3,0)$ fails the parity test.
 A fixed fraction of the $U$ indices satisfy the first condition: an interval of length
 $W$ has at least $W/3-1\ge W/4$ indices of any prescribed class modulo $3$ for large $m$.
 On either parity class of $V$, count full periods of length $4D$.
@@ -574,7 +607,7 @@ Translate each start by $D(1,0,-1)$ in grid indices. This leaves $T,U$ unchanged
 increases $V$ by $2D$. Both endpoints lie in $|V|\le H/6$ for large $m$.
 By Lemma~\ref{lem:oscillation}, their sine factors have opposite signs and magnitude
 at least $1/2$, so the two values of $x$ differ by at least $\alpha_0$.
-Join them by $D$ pairs of steps $+e_1,-e_3$, a path of $2D$ undirected grid edges.
+With $e_i$ denoting the $i$th coordinate vector here, join them by $D$ pairs of steps $+e_1,-e_3$, a path of $2D$ undirected grid edges.
 At intermediate points $(T,U)$ is either the original pair or $(T+1,U+1)$; the change
 of wall height is at most $(2L+1)/H=o(1)$.
 Thus the wall margin stays large, $|u|,|v|<1$ throughout the cells, and every edge has
@@ -600,20 +633,21 @@ Every scale in~\eqref{eq:scales} is integral for every positive integer $m$;
 neither the lattice congruences nor the sign-changing translation requires $m$ to be even.
 
 \section{What the proof leaves open}\label{sec:open}
-The spatial construction gives a lower bound along a mesh subsequence, not an
-asymptotic equivalent or a bound for every small mesh width. The fixed-domain exponent
+The spatial construction gives a lower bound along a subsequence of grid widths, not an
+asymptotic equivalent or a bound for every small grid width. The fixed-domain exponent
 $12/11$ is sufficient to disprove the proposed order; no optimality of that exponent is asserted.
 Two natural remaining questions are whether some different fixed perturbation scaling
-restores an $O(h^{-1})$ spatial PMILU bound on every smooth domain, and how the best
+restores an $O(h^{-1})$ spatial perturbed MILU bound on every smooth domain, and how the best
 possible spatial growth depends on the elimination ordering.
 The construction separates the two transverse directions: the wall concentrates
 walks in one while an oscillation persists in the other.
 
 \section*{AI disclosure}
 
-GPT 6.3 Astra constructs the proof. GPT~6.1 Sol writes the paper and formalizes its pivot lemma in Lean. Claude
-Opus~5.5 checks it line by line. The author directs the research, verification and exposition. The proof has not been
-examined in depth by human experts; the novelty of its ideas has not been established.
+GPT 6.3 Astra constructs the proof. Claude Opus~5.5 checks the proof line by line in a combined preprint, then its
+split into this paper and its companion, and their revision. GPT~6.1 Sol writes this paper and formalizes its pivot
+lemma in Lean. The author directs the research, verification and exposition. The proof has not been examined in depth
+by human experts; the novelty of its ideas has not been established.
 
 \bibliographystyle{amsplain}
 \begingroup

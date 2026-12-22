@@ -1,18 +1,19 @@
 # Blueprint
 
 The formalization covers only **Pivot recurrence**, `lem:pivot-recurrence`, in the IE-25 paper.
-The Lean was written against revision `c9cc2cb0…` of the paper; the lemma is unchanged in `paper/preprint.tex`.
+The Lean was written against revision `c9cc2cb0…` of the paper; in `paper/preprint.tex` only the lemma's wording has
+changed, not its statement.
 
 ## Target
 
 For symmetric nonnegative real weights with zero diagonal, positive row sums and at least two
 ordered vertices, the pivot recurrence has a solution. Every solution has positive pivots, obeys
 `k_p = δ_p + Σ_{q→p} w_qp λ_q`, and satisfies `0 ≤ λ_p ≤ 1`, where `k_p = e_p - s_p` and
-`λ_p = k_p / e_p`. PMILU assumes `ε > 0` and leaves the first pivot unperturbed.
+`λ_p = k_p / e_p`. Perturbed MILU assumes `ε > 0` and leaves the first pivot unperturbed.
 
 ## Proof route
 
-Construct the pivots by recursion over the index. The PMILU induction shows that every solution
+Construct the pivots by recursion over the index. The perturbed MILU induction shows that every solution
 has positive pivots covering its forward sums. Subtract the forward sum from the recurrence,
 partition the row using the zero diagonal, and cancel each earlier positive denominator. This
 gives the slack transport identity; nonnegative slack and forward sums give both bounds on `λ`.
@@ -21,18 +22,18 @@ gives the slack transport identity; nonnegative slack and forward sums give both
 
 | Paper | Lean file | Declaration | Status |
 |---|---|---|---|
-| Pivot recurrence: PMILU | `lean/Proof/PivotRecurrence.lean` | `Proof.pmilu_pivot_recurrence` | kernel checked |
+| Pivot recurrence: perturbed MILU | `lean/Proof/PivotRecurrence.lean` | `Proof.pmilu_pivot_recurrence` | kernel checked |
 | Boundary statement | `lean/Challenge.lean`, `lean/Solution.lean` | `NLA.IE25.pmilu_pivot_recurrence` | kernel checked in Solution |
 | Supporting definitions and recursive construction | `lean/Proof/Defs.lean` | `pmiluPivot`, `pmiluPivot_recurrence` (namespace `Proof`) | kernel checked |
 | Supporting row split and first vertex | `lean/Proof/PivotRecurrence.lean` | `Proof.row_split`, `Proof.predecessors_first` | kernel checked |
-| Supporting PMILU induction | `lean/Proof/PivotRecurrence.lean` | `Proof.pmilu_positive` | kernel checked |
+| Supporting perturbed MILU induction | `lean/Proof/PivotRecurrence.lean` | `Proof.pmilu_positive` | kernel checked |
 | Theorem 1.2 (condition numbers) (`thm:main`) | — | — | paper only |
 | Grid pivots (`lem:pivots`) | — | — | paper only |
 | Transport and killing (`lem:kill`) | — | — | paper only |
 | Adverse excursions (`lem:tail`) | — | — | paper only |
 | Reaching the strip (`lem:reach`) | — | — | paper only |
-| Staying in the strip (`lem:strip`) | — | — | paper only |
-| Factor energy of the forcing (`lem:smallM`) | — | — | paper only |
+| Strip probability at a fixed level (`lem:strip`) | — | — | paper only |
+| Factor energy of the response (`lem:smallM`) | — | — | paper only |
 | Surviving oscillation (`lem:oscillation`) | — | — | paper only |
 
 ## Pitfalls
@@ -43,7 +44,7 @@ gives the slack transport identity; nonnegative slack and forward sums give both
 - Positive predecessors are filtered exactly as in the recurrence. Symmetry converts `w_pq` to
   `w_qp` in the transport sum; the diagonal hypothesis is used in the exact row partition.
 - The Challenge keeps one intentional hole per selected theorem; Solution and Proof have none.
-- The PMILU recursive construction and positivity induction adapt the earlier IE-25 Lean draft.
+- The perturbed MILU recursive construction and positivity induction adapt the earlier IE-25 Lean draft.
 
 ## Code mapping
 
