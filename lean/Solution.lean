@@ -31,14 +31,14 @@ def forwardSum (w : Fin N → Fin N → ℝ) (p : Fin N) : ℝ :=
 def predecessors (w : Fin N → Fin N → ℝ) (p : Fin N) : Finset (Fin N) :=
   univ.filter (fun q => q < p ∧ 0 < w p q)
 
-/-- PMILU, with the first pivot unperturbed. -/
-def IsPMILUPivots (w : Fin N → Fin N → ℝ) (ε : ℝ) (e : Fin N → ℝ) : Prop :=
+/-- Perturbed MILU, with the first pivot unperturbed. -/
+def IsPerturbedMILUPivots (w : Fin N → Fin N → ℝ) (ε : ℝ) (e : Fin N → ℝ) : Prop :=
   ∀ p, e p = if p.val = 0 then rowSum w p
     else (1 + ε) * rowSum w p -
       ∑ q ∈ predecessors w p, w p q / e q * forwardSum w q
 
-/-- The PMILU source δ_p. -/
-def pmiluDelta (w : Fin N → Fin N → ℝ) (ε : ℝ) (p : Fin N) : ℝ :=
+/-- The perturbed MILU source δ_p. -/
+def perturbedMILUDelta (w : Fin N → Fin N → ℝ) (ε : ℝ) (p : Fin N) : ℝ :=
   if p.val = 0 then 0 else ε * rowSum w p
 
 /-- Positive pivots, the slack transport identity, and both bounds on λ_p. -/
@@ -49,13 +49,13 @@ def PivotProperties (w : Fin N → Fin N → ℝ) (δ e : Fin N → ℝ) : Prop 
     0 ≤ (e p - forwardSum w p) / e p ∧
     (e p - forwardSum w p) / e p ≤ 1
 
-/-- **Pivot recurrence (PMILU).** Existence and the stated properties of every solution. -/
-theorem pmilu_pivot_recurrence (N : ℕ) (hN : 2 ≤ N)
+/-- **Pivot recurrence (perturbed MILU).** Existence and the stated properties of every solution. -/
+theorem perturbed_milu_pivot_recurrence (N : ℕ) (hN : 2 ≤ N)
     (w : Fin N → Fin N → ℝ) (ε : ℝ)
     (hsym : ∀ p q, w p q = w q p) (hw : ∀ p q, 0 ≤ w p q)
     (hdiag : ∀ p, w p p = 0) (ha : ∀ p, 0 < rowSum w p) (hε : 0 < ε) :
-    (∃ e, IsPMILUPivots w ε e) ∧
-    ∀ e, IsPMILUPivots w ε e → PivotProperties w (pmiluDelta w ε) e := by
-  exact Proof.pmilu_pivot_recurrence N hN w ε hsym hw hdiag ha hε
+    (∃ e, IsPerturbedMILUPivots w ε e) ∧
+    ∀ e, IsPerturbedMILUPivots w ε e → PivotProperties w (perturbedMILUDelta w ε) e := by
+  exact Proof.perturbed_milu_pivot_recurrence N hN w ε hsym hw hdiag ha hε
 
 end NLA.IE25

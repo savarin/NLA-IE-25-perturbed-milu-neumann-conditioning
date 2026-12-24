@@ -22,9 +22,9 @@ open Finset
 variable {N : ℕ}
 
 /-- The earlier draft's induction: every pivot is positive and covers its forward sum. -/
-theorem pmilu_positive (w : Fin N → Fin N → ℝ) (ε : ℝ)
+theorem perturbed_milu_positive (w : Fin N → Fin N → ℝ) (ε : ℝ)
     (hw : ∀ p q, 0 ≤ w p q) (ha : ∀ p, 0 < rowSum w p) (hε : 0 < ε)
-    (e : Fin N → ℝ) (he : IsPMILUPivots w ε e) (p : Fin N) :
+    (e : Fin N → ℝ) (he : IsPerturbedMILUPivots w ε e) (p : Fin N) :
     0 < e p ∧ forwardSum w p ≤ e p := by
   induction p using WellFoundedLT.induction with
   | ind p ih =>
@@ -80,16 +80,16 @@ theorem predecessors_first (w : Fin N → Fin N → ℝ) (p : Fin N) (hp : p.val
   have h := Fin.lt_def.mp (Finset.mem_filter.mp hq).2.1
   simp [hp] at h
 
-/-- **Pivot recurrence (PMILU).** Existence and the stated properties of every solution. -/
-theorem pmilu_pivot_recurrence (N : ℕ) (_hN : 2 ≤ N)
+/-- **Pivot recurrence (perturbed MILU).** Existence and the stated properties of every solution. -/
+theorem perturbed_milu_pivot_recurrence (N : ℕ) (_hN : 2 ≤ N)
     (w : Fin N → Fin N → ℝ) (ε : ℝ)
     (hsym : ∀ p q, w p q = w q p) (hw : ∀ p q, 0 ≤ w p q)
     (hdiag : ∀ p, w p p = 0) (ha : ∀ p, 0 < rowSum w p) (hε : 0 < ε) :
-    (∃ e, IsPMILUPivots w ε e) ∧
-    ∀ e, IsPMILUPivots w ε e → PivotProperties w (pmiluDelta w ε) e := by
-  refine ⟨⟨pmiluPivot w ε, pmiluPivot_recurrence w ε⟩, ?_⟩
+    (∃ e, IsPerturbedMILUPivots w ε e) ∧
+    ∀ e, IsPerturbedMILUPivots w ε e → PivotProperties w (perturbedMILUDelta w ε) e := by
+  refine ⟨⟨perturbedMILUPivot w ε, perturbedMILUPivot_recurrence w ε⟩, ?_⟩
   intro e he p
-  have hpos := pmilu_positive w ε hw ha hε e he
+  have hpos := perturbed_milu_positive w ε hw ha hε e he
   have hep := (hpos p).1
   have hslack := (hpos p).2
   have hs : 0 ≤ forwardSum w p := Finset.sum_nonneg fun q _ => hw p q
@@ -99,7 +99,8 @@ theorem pmilu_pivot_recurrence (N : ℕ) (_hN : 2 ≤ N)
   have hrec := he p
   by_cases hp : p.val = 0
   · rw [ite_eq_left hp] at hrec
-    simp only [pmiluDelta, hp, ite_eq_left, predecessors_first w p hp, Finset.sum_empty] at *
+    simp only [perturbedMILUDelta, hp, ite_eq_left, predecessors_first w p hp,
+      Finset.sum_empty] at *
     linarith
   · rw [ite_eq_right hp] at hrec
     have hterm : ∀ q ∈ predecessors w p,
@@ -111,7 +112,7 @@ theorem pmilu_pivot_recurrence (N : ℕ) (_hN : 2 ≤ N)
       ring
     have hsum := Finset.sum_congr rfl hterm
     rw [Finset.sum_add_distrib] at hsum
-    simp only [pmiluDelta, hp, ite_false]
+    simp only [perturbedMILUDelta, hp, ite_false]
     linarith
 
 end Proof

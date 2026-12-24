@@ -32,14 +32,14 @@ def forwardSum (w : Fin N → Fin N → ℝ) (p : Fin N) : ℝ :=
 def predecessors (w : Fin N → Fin N → ℝ) (p : Fin N) : Finset (Fin N) :=
   univ.filter (fun q => q < p ∧ 0 < w p q)
 
-/-- PMILU, with the first pivot unperturbed. -/
-def IsPMILUPivots (w : Fin N → Fin N → ℝ) (ε : ℝ) (e : Fin N → ℝ) : Prop :=
+/-- Perturbed MILU, with the first pivot unperturbed. -/
+def IsPerturbedMILUPivots (w : Fin N → Fin N → ℝ) (ε : ℝ) (e : Fin N → ℝ) : Prop :=
   ∀ p, e p = if p.val = 0 then rowSum w p
     else (1 + ε) * rowSum w p -
       ∑ q ∈ predecessors w p, w p q / e q * forwardSum w q
 
-/-- The PMILU source δ_p. -/
-def pmiluDelta (w : Fin N → Fin N → ℝ) (ε : ℝ) (p : Fin N) : ℝ :=
+/-- The perturbed MILU source δ_p. -/
+def perturbedMILUDelta (w : Fin N → Fin N → ℝ) (ε : ℝ) (p : Fin N) : ℝ :=
   if p.val = 0 then 0 else ε * rowSum w p
 
 /-- Positive pivots, the slack transport identity, and both bounds on λ_p. -/
@@ -51,17 +51,17 @@ def PivotProperties (w : Fin N → Fin N → ℝ) (δ e : Fin N → ℝ) : Prop 
     (e p - forwardSum w p) / e p ≤ 1
 
 /-- Construct the solution in increasing order; only earlier pivots are read. -/
-noncomputable def pmiluPivot (w : Fin N → Fin N → ℝ) (ε : ℝ) (p : Fin N) : ℝ :=
+noncomputable def perturbedMILUPivot (w : Fin N → Fin N → ℝ) (ε : ℝ) (p : Fin N) : ℝ :=
   if p.val = 0 then rowSum w p
   else (1 + ε) * rowSum w p -
     ∑ q ∈ (predecessors w p).attach,
-      w p q / pmiluPivot w ε q * forwardSum w q
+      w p q / perturbedMILUPivot w ε q * forwardSum w q
 termination_by p.val
 decreasing_by exact Fin.lt_def.mp (Finset.mem_filter.mp q.property).2.1
 
-theorem pmiluPivot_recurrence (w : Fin N → Fin N → ℝ) (ε : ℝ) :
-    IsPMILUPivots w ε (pmiluPivot w ε) := by
+theorem perturbedMILUPivot_recurrence (w : Fin N → Fin N → ℝ) (ε : ℝ) :
+    IsPerturbedMILUPivots w ε (perturbedMILUPivot w ε) := by
   intro p
-  rw [← Finset.sum_attach (predecessors w p), pmiluPivot]
+  rw [← Finset.sum_attach (predecessors w p), perturbedMILUPivot]
 
 end Proof

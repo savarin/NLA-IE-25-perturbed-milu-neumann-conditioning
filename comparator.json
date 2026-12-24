@@ -2,7 +2,7 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "NLA.IE25.pmilu_pivot_recurrence"
+    "NLA.IE25.perturbed_milu_pivot_recurrence"
   ],
   "definition_names": [],
   "permitted_axioms": [
