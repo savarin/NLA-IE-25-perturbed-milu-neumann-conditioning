@@ -22,11 +22,11 @@ gives the slack transport identity; nonnegative slack and forward sums give both
 
 | Paper | Lean file | Declaration | Status |
 |---|---|---|---|
-| Pivot recurrence: perturbed MILU | `lean/Proof/PivotRecurrence.lean` | `Proof.pmilu_pivot_recurrence` | kernel checked |
-| Boundary statement | `lean/Challenge.lean`, `lean/Solution.lean` | `NLA.IE25.pmilu_pivot_recurrence` | kernel checked in Solution |
-| Supporting definitions and recursive construction | `lean/Proof/Defs.lean` | `pmiluPivot`, `pmiluPivot_recurrence` (namespace `Proof`) | kernel checked |
+| Pivot recurrence: perturbed MILU | `lean/Proof/PivotRecurrence.lean` | `Proof.perturbed_milu_pivot_recurrence` | kernel checked |
+| Boundary statement | `lean/Challenge.lean`, `lean/Solution.lean` | `NLA.IE25.perturbed_milu_pivot_recurrence` | kernel checked in Solution |
+| Supporting definitions and recursive construction | `lean/Proof/Defs.lean` | `perturbedMILUPivot`, `perturbedMILUPivot_recurrence` (namespace `Proof`) | kernel checked |
 | Supporting row split and first vertex | `lean/Proof/PivotRecurrence.lean` | `Proof.row_split`, `Proof.predecessors_first` | kernel checked |
-| Supporting perturbed MILU induction | `lean/Proof/PivotRecurrence.lean` | `Proof.pmilu_positive` | kernel checked |
+| Supporting perturbed MILU induction | `lean/Proof/PivotRecurrence.lean` | `Proof.perturbed_milu_positive` | kernel checked |
 | Theorem 1.2 (condition numbers) (`thm:main`) | — | — | paper only |
 | Grid pivots (`lem:pivots`) | — | — | paper only |
 | Transport and killing (`lem:kill`) | — | — | paper only |

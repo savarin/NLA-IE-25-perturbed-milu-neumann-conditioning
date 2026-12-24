@@ -1,0 +1,8 @@
+slot.py: exit, exit 0, peak 1.7 GiB, cleanup complete
+✔ [2049/2061] Built Proof.Defs (3.2s)
+⚠ [2051/2061] Built Challenge (3.1s)
+warning: lean/Challenge.lean:54:8: declaration uses `sorry`
+✔ [2054/2061] Built Proof.PivotRecurrence (1.2s)
+✔ [2056/2061] Built Proof (600ms)
+✔ [2059/2061] Built Solution (648ms)
+Build completed successfully (2061 jobs).

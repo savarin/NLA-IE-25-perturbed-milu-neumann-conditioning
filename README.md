@@ -39,9 +39,9 @@ walks and the eigenvalue bounds are not formalized.
 
 Stated in [lean/Challenge.lean](lean/Challenge.lean), namespace `NLA.IE25`; one line for each theorem Comparator checks.
 
-- `pmilu_pivot_recurrence`: for `N ≥ 2` cells with symmetric weights `w ≥ 0`, zero diagonal and positive row sums, and
-  `0 < ε`, the perturbed MILU recurrence has a solution, and every solution has positive pivots, the slack transport
-  identity `e p - s p = δ p + Σ w q p · λ q` and `0 ≤ λ p ≤ 1`.
+- `perturbed_milu_pivot_recurrence`: for `N ≥ 2` cells with symmetric weights `w ≥ 0`, zero diagonal and positive row
+  sums, and `0 < ε`, the perturbed MILU recurrence has a solution, and every solution has positive pivots, the slack
+  transport identity `e p - s p = δ p + Σ w q p · λ q` and `0 ≤ λ p ≤ 1`.
 
 Cells are numbered from 0 in Lean and from 1 in the paper. Lean's division is total, so "every solution" includes
 any that a zero pivot would allow; the theorem proves there are none.
@@ -65,9 +65,10 @@ Each check on record, with its revision and date; full records in [verification/
 | Revision | Toolchain | Build | Boundary check | Comparator | Negative control | Date |
 |---|---|---|---|---|---|---|
 | 71e06a1 | v4.37.0-rc1 | 2,061 jobs, 6 s; peak 1.6 GiB | passed; only the three standard axioms | Lean kernel and NanoDa: passed, 11 s; peak 1.9 GiB | baseline accepted; 0 ≤ ε in place of 0 < ε rejected, 20 s | 2026-12-22 |
+| da7563c | v4.37.0-rc1 | 2,061 jobs, 11 s; peak 1.7 GiB | passed; only the three standard axioms | Lean kernel and NanoDa: passed, 14 s; peak 1.9 GiB | baseline accepted; 0 ≤ ε in place of 0 < ε rejected, 22 s | 2026-12-23 |
 
-No Lean source, Lake file, toolchain, Comparator configuration or check script has changed since 71e06a1, so its
-runs cover every later commit.
+No Lean source, Lake file, toolchain, Comparator configuration or check script has changed since da7563c, so its
+runs cover every later commit. The 71e06a1 runs checked the same statement under its earlier names.
 
 ## Novelty and audience
 

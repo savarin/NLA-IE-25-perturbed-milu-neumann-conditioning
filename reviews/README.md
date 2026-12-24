@@ -48,7 +48,11 @@ The referee last read this paper's source as it stands, `paper/preprint.tex` `a4
 of `paper/refs.bib` links the IE-24 paper's `paper/preprint.pdf` at commit `17b5445` of its repository, in place of the
 repository's front page; its title, its note and the SHA-256 prefix it gives, `d3de966a…`, are unchanged, and that
 commit's PDF has that hash. The referee's third addendum cleared this change in advance. `paper/preprint.pdf` is rebuilt
-with it. Nothing else in `paper/` has changed.
+with it. Nothing else in `paper/` has changed. In the Lean, the identifiers that carried Lee and Min's label are spelled
+out: `pmilu_pivot_recurrence` is now `perturbed_milu_pivot_recurrence`, `IsPMILUPivots` is `IsPerturbedMILUPivots`, and
+`pmiluDelta` and `pmiluPivot` are `perturbedMILUDelta` and `perturbedMILUPivot`; their doc comments say "perturbed
+MILU". Only names changed: the statement the referee compared with Lemma 3.1 at `71e06a1` is otherwise the same, symbol
+for symbol.
 
 ## Records kept with the revisions
 
